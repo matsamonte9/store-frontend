@@ -1,0 +1,23 @@
+import { domElements } from "../../globals.js";
+
+import { orderStatusToggle, runDefaultNav } from "./orders.js";
+import { editDraftOrder } from "./edit-draft-order.js";
+import { deleteOrderModal } from "./delete-order.js";
+
+import { itemsActionOrders } from "./items-action.js"
+import { completeOrder } from "./complete-order.js";
+import { viewOrder } from "./view-order.js";
+
+export function initOrdersPage() {
+  domElements.navBarDOM = document.querySelector('.js-nav-bar');
+  domElements.orderContainerDOM = document.querySelector('.js-order-list-container');
+  
+  orderStatusToggle();
+  runDefaultNav();
+  editDraftOrder();
+  viewOrder();
+
+  itemsActionOrders();
+  completeOrder();
+  deleteOrderModal();
+}
